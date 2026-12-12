@@ -21,6 +21,7 @@
 </head>
 <body class="min-h-screen pb-24">
 
+  <!-- Top Navbar -->
   <header class="sticky top-0 z-40 glass px-4 py-3 flex justify-between items-center">
     <div>
       <h1 class="text-lg font-bold text-amber-400 tracking-tight">ATI HND in English</h1>
@@ -28,12 +29,20 @@
     </div>
     <div class="flex items-center gap-2">
       <span id="netStatus" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-medium">● Online</span>
-      <button onclick="toggleAdminModal()" class="text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition">
+
+      <!-- Shown ONLY after Admin Login -->
+      <button id="adminUploadBtn" onclick="toggleAdminModal()" class="hidden text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition">
         + Upload Note
+      </button>
+
+      <!-- Admin Login / Logout Button -->
+      <button id="adminAuthBtn" onclick="handleAdminAuthClick()" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 font-semibold px-3 py-1.5 rounded-lg transition">
+        Admin Login
       </button>
     </div>
   </header>
 
+  <!-- Special Hero Notice Section (Assignment & Deadline) -->
   <section class="px-4 pt-4 max-w-6xl mx-auto">
     <div id="heroNoticeCard" class="hero-glow rounded-2xl p-5 shadow-xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div class="space-y-2">
@@ -63,13 +72,14 @@
       </div>
 
       <div class="flex md:flex-col gap-2 shrink-0">
-        <button onclick="openNoticeModal()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+        <button id="editNoticeBtn" onclick="openNoticeModal()" class="hidden bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
           ✎ Edit Notice
         </button>
       </div>
     </div>
   </section>
 
+  <!-- Exact 6 1st-Semester Subjects Filter Pills -->
   <div class="px-4 py-4 max-w-6xl mx-auto overflow-x-auto no-scrollbar flex gap-2 whitespace-nowrap" id="subjectTabs">
     <button onclick="filterNotes('All', this)" class="tab-btn bg-amber-500 text-slate-950 font-semibold px-4 py-1.5 rounded-full text-sm transition">All Subjects</button>
     <button onclick="filterNotes('Reading Skills', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Reading Skills</button>
@@ -80,6 +90,7 @@
     <button onclick="filterNotes('Technology Assisted Language', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Tech Assisted Language</button>
   </div>
 
+  <!-- Search & Offline Filter Bar -->
   <div class="px-4 mb-4 max-w-6xl mx-auto flex flex-col sm:flex-row gap-2">
     <input type="text" id="searchInput" onkeyup="renderNotes()" placeholder="Search lecture notes, syllabus topics, poems, grammar..."
       class="flex-1 glass rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
@@ -88,14 +99,36 @@
     </button>
   </div>
 
+  <!-- Setup Warning Banner -->
   <div id="setupBanner" class="px-4 mb-4 max-w-6xl mx-auto hidden">
     <div class="rounded-xl bg-amber-500/15 border border-amber-400/40 p-3 text-xs text-amber-200">
       <strong>Setup Note:</strong> Paste your Firebase Config inside <code>app.js</code> so uploaded PDFs and notices sync live across all batchmates' devices.
     </div>
   </div>
 
+  <!-- Notes Grid -->
   <main class="px-4 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="notesList"></main>
 
+  <!-- Admin Login Modal -->
+  <div id="loginModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <div class="glass rounded-2xl p-6 w-full max-w-sm">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-bold text-amber-400">Admin Login</h2>
+        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Admin Passcode</label>
+          <input type="password" id="loginPassInput" required placeholder="Enter admin passcode" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+        </div>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm">
+          Unlock Upload Controls
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Assignment Notice Modal (Admin Only) -->
   <div id="noticeModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
     <div class="glass rounded-2xl p-6 w-full max-w-md">
       <div class="flex justify-between items-center mb-4">
@@ -103,10 +136,6 @@
         <button onclick="closeNoticeModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
       <form id="noticeForm" class="space-y-3">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Admin Passcode</label>
-          <input type="password" id="noticePass" required placeholder="Default: ATI2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-        </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Subject</label>
           <select id="noticeSubject" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
@@ -137,6 +166,7 @@
     </div>
   </div>
 
+  <!-- Admin Upload Note Modal (Admin Only) -->
   <div id="adminModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
     <div class="glass rounded-2xl p-6 w-full max-w-md">
       <div class="flex justify-between items-center mb-4">
@@ -144,10 +174,6 @@
         <button onclick="toggleAdminModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
       <form id="uploadForm" class="space-y-3">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Admin Passcode</label>
-          <input type="password" id="adminPass" required placeholder="Default: ATI2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-        </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Subject (1st Semester)</label>
           <select id="noteSubject" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
