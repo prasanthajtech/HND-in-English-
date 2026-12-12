@@ -15,6 +15,11 @@
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 23, 42, 0.94) 55%, rgba(30, 41, 59, 0.88) 100%);
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
+    .subject-card-active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(30, 41, 59, 0.9) 100%);
+      border-color: rgba(251, 191, 36, 0.75) !important;
+      box-shadow: 0 8px 24px -6px rgba(245, 158, 11, 0.25);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -79,16 +84,103 @@
     </div>
   </section>
 
-  <!-- Exact 6 1st-Semester Subjects Filter Pills -->
-  <div class="px-4 py-4 max-w-6xl mx-auto overflow-x-auto no-scrollbar flex gap-2 whitespace-nowrap" id="subjectTabs">
-    <button onclick="filterNotes('All', this)" class="tab-btn bg-amber-500 text-slate-950 font-semibold px-4 py-1.5 rounded-full text-sm transition">All Subjects</button>
-    <button onclick="filterNotes('Reading Skills', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Reading Skills</button>
-    <button onclick="filterNotes('Writing Skills', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Writing Skills</button>
-    <button onclick="filterNotes('Grammar and Vocabulary', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Grammar & Vocabulary</button>
-    <button onclick="filterNotes('Literature', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Literature</button>
-    <button onclick="filterNotes('Language and Society', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Language & Society</button>
-    <button onclick="filterNotes('Technology Assisted Language', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Tech Assisted Language</button>
-  </div>
+  <!-- Attractive Mobile-Friendly Subject Explorer Section -->
+  <section class="px-4 pt-5 pb-2 max-w-6xl mx-auto">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-amber-400">1st Semester Subjects</h2>
+        <p class="text-xs text-slate-400">Tap a subject card to filter notes quickly</p>
+      </div>
+      <button onclick="filterNotes('All')" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+        Show All
+      </button>
+    </div>
+
+    <div id="subjectExplorerGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <button type="button" data-subject="Reading Skills" onclick="filterNotes('Reading Skills')"
+        class="subject-card glass rounded-2xl p-3.5 text-left transition active:scale-[0.98] flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center text-base">📖</span>
+          <span data-count-for="Reading Skills" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300">0</span>
+        </div>
+        <div>
+          <div class="font-bold text-xs sm:text-sm text-white leading-tight">Reading Skills</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Comprehension</div>
+        </div>
+      </button>
+
+      <button type="button" data-subject="Writing Skills" onclick="filterNotes('Writing Skills')"
+        class="subject-card glass rounded-2xl p-3.5 text-left transition active:scale-[0.98] flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center text-base">✍️</span>
+          <span data-count-for="Writing Skills" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300">0</span>
+        </div>
+        <div>
+          <div class="font-bold text-xs sm:text-sm text-white leading-tight">Writing Skills</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Essays & Reports</div>
+        </div>
+      </button>
+
+      <button type="button" data-subject="Grammar and Vocabulary" onclick="filterNotes('Grammar and Vocabulary')"
+        class="subject-card glass rounded-2xl p-3.5 text-left transition active:scale-[0.98] flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center text-base">🔤</span>
+          <span data-count-for="Grammar and Vocabulary" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300">0</span>
+        </div>
+        <div>
+          <div class="font-bold text-xs sm:text-sm text-white leading-tight">Grammar & Vocab</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Usage & Lexis</div>
+        </div>
+      </button>
+
+      <button type="button" data-subject="Literature" onclick="filterNotes('Literature')"
+        class="subject-card glass rounded-2xl p-3.5 text-left transition active:scale-[0.98] flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center text-base">🎭</span>
+          <span data-count-for="Literature" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300">0</span>
+        </div>
+        <div>
+          <div class="font-bold text-xs sm:text-sm text-white leading-tight">Literature</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Stories & Poetry</div>
+        </div>
+      </button>
+
+      <button type="button" data-subject="Language and Society" onclick="filterNotes('Language and Society')"
+        class="subject-card glass rounded-2xl p-3.5 text-left transition active:scale-[0.98] flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center text-base">🌍</span>
+          <span data-count-for="Language and Society" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300">0</span>
+        </div>
+        <div>
+          <div class="font-bold text-xs sm:text-sm text-white leading-tight">Lang & Society</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Sociolinguistics</div>
+        </div>
+      </button>
+
+      <button type="button" data-subject="Technology Assisted Language" onclick="filterNotes('Technology Assisted Language')"
+        class="subject-card glass rounded-2xl p-3.5 text-left transition active:scale-[0.98] flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center text-base">💻</span>
+          <span data-count-for="Technology Assisted Language" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300">0</span>
+        </div>
+        <div>
+          <div class="font-bold text-xs sm:text-sm text-white leading-tight">Tech Assisted Lang</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Digital Tools</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Quick Pill Bar for Fast Horizontal Scrolling -->
+    <div class="py-3 overflow-x-auto no-scrollbar flex gap-2 whitespace-nowrap" id="subjectTabs">
+      <button onclick="filterNotes('All', this)" class="tab-btn bg-amber-500 text-slate-950 font-semibold px-4 py-1.5 rounded-full text-xs sm:text-sm transition">All Subjects</button>
+      <button onclick="filterNotes('Reading Skills', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-xs sm:text-sm transition">Reading Skills</button>
+      <button onclick="filterNotes('Writing Skills', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-xs sm:text-sm transition">Writing Skills</button>
+      <button onclick="filterNotes('Grammar and Vocabulary', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-xs sm:text-sm transition">Grammar & Vocabulary</button>
+      <button onclick="filterNotes('Literature', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-xs sm:text-sm transition">Literature</button>
+      <button onclick="filterNotes('Language and Society', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-xs sm:text-sm transition">Language & Society</button>
+      <button onclick="filterNotes('Technology Assisted Language', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-xs sm:text-sm transition">Tech Assisted Language</button>
+    </div>
+  </section>
 
   <!-- Search & Offline Filter Bar -->
   <div class="px-4 mb-4 max-w-6xl mx-auto flex flex-col sm:flex-row gap-2">
