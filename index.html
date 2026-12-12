@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATI HND in English - 1st Sem Portal</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3389/3389081.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0b1120; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(30, 41, 59, 0.72); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .hero-glow {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 23, 42, 0.94) 55%, rgba(30, 41, 59, 0.88) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <header class="sticky top-0 z-40 glass px-4 py-3 flex justify-between items-center">
+    <div>
+      <h1 class="text-lg font-bold text-amber-400 tracking-tight">ATI HND in English</h1>
+      <p class="text-xs text-slate-400">1st Semester • Part-Time Batch Hub</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="netStatus" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-medium">● Online</span>
+      <button onclick="toggleAdminModal()" class="text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition">
+        + Upload Note
+      </button>
+    </div>
+  </header>
+
+  <section class="px-4 pt-4 max-w-6xl mx-auto">
+    <div id="heroNoticeCard" class="hero-glow rounded-2xl p-5 shadow-xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">
+            Assignment Notice
+          </span>
+          <span id="noticeSubjectBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30">
+            Literature
+          </span>
+          <span id="noticeCountdown" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300">
+            Active Notice
+          </span>
+        </div>
+
+        <h2 id="noticeTitle" class="text-lg md:text-xl font-bold text-white">
+          Assignment 01: Critical Review of Short Story "The Devoted Friend"
+        </h2>
+
+        <p id="noticeDetails" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+          Submit handwritten or typed review in class / LMS before the deadline. Keep a copy for your 1st Semester portfolio.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-amber-200 font-medium">
+          <span>📅 Deadline: <strong id="noticeDeadlineText" class="text-white">28 Dec 2026, 11:59 PM</strong></span>
+        </div>
+      </div>
+
+      <div class="flex md:flex-col gap-2 shrink-0">
+        <button onclick="openNoticeModal()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+          ✎ Edit Notice
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="px-4 py-4 max-w-6xl mx-auto overflow-x-auto no-scrollbar flex gap-2 whitespace-nowrap" id="subjectTabs">
+    <button onclick="filterNotes('All', this)" class="tab-btn bg-amber-500 text-slate-950 font-semibold px-4 py-1.5 rounded-full text-sm transition">All Subjects</button>
+    <button onclick="filterNotes('Reading Skills', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Reading Skills</button>
+    <button onclick="filterNotes('Writing Skills', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Writing Skills</button>
+    <button onclick="filterNotes('Grammar and Vocabulary', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Grammar & Vocabulary</button>
+    <button onclick="filterNotes('Literature', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Literature</button>
+    <button onclick="filterNotes('Language and Society', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Language & Society</button>
+    <button onclick="filterNotes('Technology Assisted Language', this)" class="tab-btn glass text-slate-300 px-4 py-1.5 rounded-full text-sm transition">Tech Assisted Language</button>
+  </div>
+
+  <div class="px-4 mb-4 max-w-6xl mx-auto flex flex-col sm:flex-row gap-2">
+    <input type="text" id="searchInput" onkeyup="renderNotes()" placeholder="Search lecture notes, syllabus topics, poems, grammar..."
+      class="flex-1 glass rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+    <button id="offlineOnlyBtn" onclick="toggleOfflineOnly()" class="glass text-xs font-semibold px-4 py-2.5 rounded-xl text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+      Saved Offline Only: OFF
+    </button>
+  </div>
+
+  <div id="setupBanner" class="px-4 mb-4 max-w-6xl mx-auto hidden">
+    <div class="rounded-xl bg-amber-500/15 border border-amber-400/40 p-3 text-xs text-amber-200">
+      <strong>Setup Note:</strong> Paste your Firebase Config inside <code>app.js</code> so uploaded PDFs and notices sync live across all batchmates' devices.
+    </div>
+  </div>
+
+  <main class="px-4 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="notesList"></main>
+
+  <div id="noticeModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <div class="glass rounded-2xl p-6 w-full max-w-md">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-bold text-amber-400">Update Assignment Notice</h2>
+        <button onclick="closeNoticeModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form id="noticeForm" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Admin Passcode</label>
+          <input type="password" id="noticePass" required placeholder="Default: ATI2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Subject</label>
+          <select id="noticeSubject" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            <option value="Reading Skills">Reading Skills</option>
+            <option value="Writing Skills">Writing Skills</option>
+            <option value="Grammar and Vocabulary">Grammar and Vocabulary</option>
+            <option value="Literature">Literature</option>
+            <option value="Language and Society">Language and Society</option>
+            <option value="Technology Assisted Language">Technology Assisted Language</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Assignment Title</label>
+          <input type="text" id="noticeTitleInput" required placeholder="e.g. Assignment 01 - Essay Writing" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Deadline Date & Time</label>
+          <input type="datetime-local" id="noticeDeadlineInput" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Instructions / Details</label>
+          <textarea id="noticeDetailsInput" rows="2" required placeholder="Submission method, word count, etc." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></textarea>
+        </div>
+        <button type="submit" id="saveNoticeBtn" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm">
+          Save Notice & Sync
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <div class="glass rounded-2xl p-6 w-full max-w-md">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-bold text-amber-400">Upload Lecture Note</h2>
+        <button onclick="toggleAdminModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form id="uploadForm" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Admin Passcode</label>
+          <input type="password" id="adminPass" required placeholder="Default: ATI2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Subject (1st Semester)</label>
+          <select id="noteSubject" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            <option value="Reading Skills">Reading Skills</option>
+            <option value="Writing Skills">Writing Skills</option>
+            <option value="Grammar and Vocabulary">Grammar and Vocabulary</option>
+            <option value="Literature">Literature</option>
+            <option value="Language and Society">Language and Society</option>
+            <option value="Technology Assisted Language">Technology Assisted Language</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Topic / Title</label>
+          <input type="text" id="noteTitle" required placeholder="e.g. Week 01 - Scanning & Skimming" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Select PDF or Image</label>
+          <input type="file" id="noteFile" accept=".pdf,image/*" required class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-amber-500 file:text-slate-950 file:font-semibold">
+        </div>
+        <button type="submit" id="uploadBtn" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm mt-2">
+          Upload & Sync to Batch
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+
+    function updateStatus() {
+      const badge = document.getElementById('netStatus');
+      if (navigator.onLine) {
+        badge.textContent = '● Online';
+        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-medium';
+      } else {
+        badge.textContent = '● Offline Mode';
+        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-400 font-medium';
+      }
+    }
+    window.addEventListener('online', updateStatus);
+    window.addEventListener('offline', updateStatus);
+    updateStatus();
+  </script>
+</body>
+</html>
