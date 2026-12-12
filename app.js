@@ -192,8 +192,38 @@ document.getElementById('noticeForm').addEventListener('submit', async (e) => {
 });
 
 // ==========================================
-// 4. LECTURE NOTES CLOUD + OFFLINE SYNC
+// 4. SUBJECT EXPLORER & NOTES SYNC
 // ==========================================
+function updateSubjectExplorerUI() {
+  document.querySelectorAll('[data-count-for]').forEach(badge => {
+    const subj = badge.getAttribute('data-count-for');
+    const count = allNotes.filter(n => n.subject === subj).length;
+    badge.textContent = count;
+  });
+
+  document.querySelectorAll('.subject-card').forEach(card => {
+    const isSelected = currentFilter === card.getAttribute('data-subject');
+    card.classList.toggle('subject-card-active', isSelected);
+  });
+
+  document.querySelectorAll('#subjectTabs .tab-btn').forEach(btn => {
+    const label = btn.textContent.trim();
+    const matchesAll = currentFilter === 'All' && label === 'All Subjects';
+    const matchesSub =
+      (currentFilter === 'Grammar and Vocabulary' && label === 'Grammar & Vocabulary') ||
+      (currentFilter === 'Language and Society' && label === 'Language & Society') ||
+      (currentFilter === 'Technology Assisted Language' && label === 'Tech Assisted Language') ||
+      currentFilter === label;
+
+    const active = matchesAll || matchesSub;
+    btn.classList.toggle('bg-amber-500', active);
+    btn.classList.toggle('text-slate-950', active);
+    btn.classList.toggle('font-semibold', active);
+    btn.classList.toggle('glass', !active);
+    btn.classList.toggle('text-slate-300', !active);
+  });
+}
+
 async function loadNotes() {
   if (navigator.onLine && isConfigured) {
     try {
@@ -217,6 +247,8 @@ window.toggleOfflineOnly = function() {
 };
 
 window.renderNotes = function() {
+  updateSubjectExplorerUI();
+
   const container = document.getElementById('notesList');
   const searchTerm = document.getElementById('searchInput').value.toLowerCase();
 
@@ -278,16 +310,9 @@ window.saveForOffline = async function(url, btn) {
   }
 };
 
-window.filterNotes = function(subject, btn) {
+window.filterNotes = function(subject) {
   currentFilter = subject;
-  document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.remove('bg-amber-500', 'text-slate-950', 'font-semibold');
-    b.classList.add('glass', 'text-slate-300');
-  });
-  if (btn) {
-    btn.classList.add('bg-amber-500', 'text-slate-950', 'font-semibold');
-    btn.classList.remove('glass', 'text-slate-300');
-  }
+  updateSubjectExplorerUI();
   renderNotes();
 };
 
@@ -346,3 +371,5 @@ document.getElementById('uploadForm').addEventListener('submit', async (e) => {
 syncAdminUI();
 loadAssignmentNotice();
 loadNotes();
+
+      
